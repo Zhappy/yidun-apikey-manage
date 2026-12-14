@@ -1,0 +1,76 @@
+/* ============================================================
+   Scheme A · Linear — 设计令牌
+   科技蓝 + 白 / 8px 圆角 / 8pt 间距体系
+   ============================================================ */
+:root {
+  /* 品牌色 */
+  --brand: #1668DC;
+  --brand-600: #0958D9;
+  --brand-700: #003EB3;
+  --brand-50: #E8F1FF;
+  --brand-100: #D3E5FF;
+  --brand-200: #B2D0FF;
+
+  /* 中性色 */
+  --bg: #F5F7FA;
+  --surface: #FFFFFF;
+  --surface-2: #FAFBFC;
+  --surface-3: #F2F5F9;
+  --line: #E6EAF0;
+  --line-strong: #D3DAE5;
+  --text: #101828;
+  --text-2: #475467;
+  --text-3: #8A94A6;
+  --text-4: #B4BCCB;
+
+  /* 语义色 */
+  --success: #12B76A;
+  --success-bg: #E9F9F1;
+  --danger: #F04438;
+  --danger-bg: #FEF1F0;
+  --warning: #F79009;
+  --warning-bg: #FFF7E8;
+  --info: #0EA5E9;
+  --info-bg: #EAF7FE;
+  --violet: #8B5CF6;
+  --violet-bg: #F4EEFE;
+
+  /* 字号 */
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-15: 15px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --fs-24: 24px;
+  --fs-30: 30px;
+
+  /* 尺寸 */
+  --header-h: 56px;
+  --side-w: 240px;
+  --side-w-mini: 64px;
+  --crumb-h: 44px;
+  --pad-page: 24px;
+  --gap: 16px;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* 阴影 */
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, .05);
+  --shadow-sm: 0 1px 3px rgba(16, 24, 40, .06), 0 1px 2px rgba(16, 24, 40, .04);
+  --shadow-md: 0 4px 16px rgba(16, 24, 40, .08);
+  --shadow-lg: 0 16px 44px rgba(16, 24, 40, .16);
+  --shadow-pop: 0 8px 28px rgba(16, 24, 40, .12);
+
+  /* 字体 */
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --mono: "SFMono-Regular", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* 动效 */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --dur: .18s;
+}

@@ -1,0 +1,23 @@
+/* 业务自定义样式：API Key 管理原型 */
+.req { color: var(--danger); font-style: normal; }
+.small-ip { font-size: var(--fs-12); }
+.key-cell { display: inline-flex; align-items: center; gap: 6px; }
+.key-mask { font-size: var(--fs-13); }
+.key-full { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.key-full code { flex: 1; font-size: var(--fs-13); word-break: break-all; color: var(--text); }
+b.plain { font-family: inherit; font-size: var(--fs-13); font-weight: 500; color: var(--text); }
+.link.danger { color: #B42318; }
+.ops { white-space: nowrap; }
+.ops .link { margin-right: 10px; }
+.chip-chk { padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+.chip-chk:has(input:checked) { background: var(--brand-50); border-color: var(--brand-100); color: var(--brand-600); }
+.card.pad0 { padding: 0; overflow: hidden; }
+.card.pad0 .card-head { padding: 14px 20px 0; }
+.card.pad0 .filter-bar { padding: 12px 0 14px; }
+.dl { display: grid; grid-template-columns: 96px 1fr; gap: 10px 16px; align-items: start; }
+.dl > span { font-size: var(--fs-12); color: var(--text-3); line-height: 20px; }
+.dl > b { font-size: var(--fs-13); font-weight: 500; color: var(--text); line-height: 20px; word-break: break-all; }
+.box { padding: 10px 12px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: var(--fs-13); color: var(--text-2); line-height: 20px; }
+.confirm-p { margin: 0; font-size: var(--fs-13); color: var(--text-2); line-height: 22px; }
+.table tr[data-log] { cursor: pointer; }
+.reason-cell { max-width: 260px; }
