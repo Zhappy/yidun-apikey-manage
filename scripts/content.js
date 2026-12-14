@@ -514,8 +514,145 @@
     return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
   }
 
-  const PAGES = { apikey: apikeyPage, admin: adminPage };
-  const MOUNTS = { apikey: mountApikey, admin: mountAdmin };
+
+  /* ---------- 客户控制台：CLI 工具 ---------- */
+  const CLI_CMDS = {
+    prompt: '帮我安装易盾CLI：https://open.dun.163.com/cli/install',
+    shell: 'curl -fsSL https://open.dun.163.com/cli/install.sh | bash',
+    brew: 'brew install yidun/tap/ydcli',
+    win: 'irm https://open.dun.163.com/cli/install.ps1 | iex',
+    version: 'ydcli --version',
+    config: 'ydcli config set apikey <你的 API Key>',
+    first: 'ydcli risk query --product 王者荣耀 --date 2026-12-13'
+  };
+  const CLI_TAB = { t: 'agent' };
+
+  function cmdRow(label, cmd) {
+    return `<div class="cmd-row">
+      <span class="cmd-label">${label}</span>
+      <pre class="code cmd">${esc(cmd)}</pre>
+      <button class="icon-btn sm" data-cli-copy="${esc(cmd)}" title="复制" aria-label="复制">${icon('copy', 14)}</button>
+    </div>`;
+  }
+
+  function cliPage() {
+    const agents = ['Claude Code', 'Cursor', 'Codex', 'Trae', 'Qoder', '企业自研 Agent'];
+    const installAgent = `
+      <div class="install-pane">
+        <div class="alert info">${icon('info', 15)}<div>复制以下命令到 Agent 对话，Agent 将按引导自动完成安装与配置。</div></div>
+        ${cmdRow('安装提示词', CLI_CMDS.prompt)}
+        <div class="cmd-label" style="margin:14px 0 8px">支持所有主流 AI Agent 工具</div>
+        <div class="chip-row">${agents.map(a => `<span class="chip blue">${a}</span>`).join('')}</div>
+        <p class="muted" style="margin:14px 0 0">配置完成后，重启你的 Agent 客户端，即可用自然语言查询过检数据、导出明细、生成风险报告。</p>
+      </div>`;
+    const installManual = `
+      <div class="install-pane">
+        ${cmdRow('macOS / Linux（一键脚本）', CLI_CMDS.shell)}
+        ${cmdRow('macOS（Homebrew）', CLI_CMDS.brew)}
+        ${cmdRow('Windows（PowerShell）', CLI_CMDS.win)}
+        ${cmdRow('验证安装', CLI_CMDS.version)}
+        <p class="muted" style="margin:14px 0 0">安装完成后执行 <code>ydcli config set apikey</code> 配置 API Key，即可开始调用。</p>
+      </div>`;
+
+    const feats = [
+      ['search', '过检数据查询', '按产品、时间范围查询智能风控过检与命中明细，支持分页拉取'],
+      ['download', '风险明细导出', '明细数据异步导出 CSV，任务制生成与下载'],
+      ['trending-up', 'T+1 统计', '按日聚合的过检、命中与拦截统计，快速掌握大盘'],
+      ['file', '风险报告生成', '一句话生成日 / 周风险分析报告，Agent 可直接调用']
+    ];
+    const safes = [
+      ['key', 'API Key 鉴权', '所有调用均需携带 API Key'],
+      ['shield', '产品级权限', '可调用范围不超过已开通产品'],
+      ['list', '全程可审计', '调用日志与操作日志完整留存'],
+      ['zap', '一键禁用', 'Key 泄露或停用即刻生效']
+    ];
+    const docs = ['使用指南', '更新日志', '常见问题', '提交工单'];
+
+    return `${head('CLI 工具', '易盾CLI v1.2.0 · 当前接入 SKU：智能风控 · 支持 macOS / Linux / Windows', '')}
+    <div class="content">
+      <div class="card" data-span="12">
+        <div class="card-body cli-hero">
+          <div class="cli-hero-l">
+            <span class="cli-kicker">${icon('terminal', 14)} 易盾CLI</span>
+            <h2 class="cli-slogan">一行命令，把智能风控<br>带进你的 Agent</h2>
+            <p class="cli-desc">易盾CLI 是面向客户的统一命令行入口。在终端或 AI Agent 中即可查询过检数据、导出风险明细、生成风险报告，无需登录控制台。</p>
+            <div class="cli-hero-acts">
+              <button class="btn primary" data-cli-start>${icon('zap', 14)} 快速开始</button>
+              <button class="btn" data-cli-doc="使用指南">查看使用指南</button>
+            </div>
+          </div>
+          <div class="cli-term">
+            <div class="cli-term-bar"><i></i><i></i><i></i><span>Terminal</span></div>
+            <pre class="cli-term-body">$ ydcli risk query --product 王者荣耀 --date 2026-12-13
+<span class="ok">✓ 鉴权成功</span> · API Key「生产环境」
+<span class="ok">✓ 查询完成</span> · 过检 12,842 条 / 命中 316 条
+
+$ ydcli report daily --date 2026-12-13
+<span class="ok">✓ 风险报告已生成</span> · risk-report-20261213.pdf</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-span="12" id="cli-install">
+        <div class="card-head">
+          <div><div class="card-title">安装方式</div><div class="card-sub">Agent 安装与手动安装均支持，安装包约 18 MB</div></div>
+          <div class="seg">
+            <button class="${CLI_TAB.t === 'agent' ? 'on' : ''}" data-cli-tab="agent">通过 Agent 安装</button>
+            <button class="${CLI_TAB.t === 'manual' ? 'on' : ''}" data-cli-tab="manual">手动安装</button>
+          </div>
+        </div>
+        <div class="card-body">${CLI_TAB.t === 'agent' ? installAgent : installManual}</div>
+      </div>
+
+      <div class="card" data-span="12">
+        <div class="card-head"><div><div class="card-title">能力介绍</div><div class="card-sub">首期接入智能风控 SKU，其他 SKU 能力将陆续集成到同一 CLI</div></div></div>
+        <div class="card-body feat-grid">
+          ${feats.map(f => `<div class="feat-i"><span class="feat-ico">${icon(f[0], 17)}</span><b>${f[1]}</b><p>${f[2]}</p></div>`).join('')}
+        </div>
+      </div>
+
+      <div class="card" data-span="7">
+        <div class="card-head"><div><div class="card-title">快速上手</div><div class="card-sub">三步完成首次调用</div></div></div>
+        <div class="card-body">
+          <div class="steps">
+            <div class="step"><span class="step-n">1</span><div class="step-b"><b>创建 API Key</b><p>在顶栏「API Key 管理」创建 Key，并绑定已开通的产品权限</p><a class="link" href="index.html">前往 API Key 管理 ${icon('chevron-right', 12)}</a></div></div>
+            <div class="step"><span class="step-n">2</span><div class="step-b"><b>安装并配置</b><p>选择上方任一方式安装，然后写入调用凭证</p>${cmdRow('配置凭证', CLI_CMDS.config)}</div></div>
+            <div class="step"><span class="step-n">3</span><div class="step-b"><b>运行第一个命令</b><p>验证连通性，返回过检与命中统计即接入成功</p>${cmdRow('首次调用', CLI_CMDS.first)}</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-span="5">
+        <div class="card-head"><div><div class="card-title">安全与权限</div><div class="card-sub">企业级安全设计</div></div></div>
+        <div class="card-body">
+          ${safes.map(x => `<div class="safe-i"><span class="feat-ico sm">${icon(x[0], 15)}</span><div><b>${x[1]}</b><p>${x[2]}</p></div></div>`).join('')}
+        </div>
+        <div class="card-head" style="border-top:1px solid var(--line)"><div><div class="card-title">帮助与文档</div></div></div>
+        <div class="card-body doc-links">
+          ${docs.map(d => `<button class="btn small ghost" data-cli-doc="${d}">${icon('file', 13)} ${d}</button>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function mountCli(root) {
+    root.querySelectorAll('[data-cli-tab]').forEach(b => b.addEventListener('click', () => {
+      CLI_TAB.t = b.dataset.cliTab;
+      window.Content.render('cli', document.getElementById('page-host'));
+    }));
+    root.querySelectorAll('[data-cli-copy]').forEach(b => b.addEventListener('click', () =>
+      copyText(b.dataset.cliCopy, '已复制到剪贴板')));
+    const start = root.querySelector('[data-cli-start]');
+    if (start) start.addEventListener('click', () => {
+      const el = document.getElementById('cli-install');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    root.querySelectorAll('[data-cli-doc]').forEach(b => b.addEventListener('click', () =>
+      UI.toast(`「${b.dataset.cliDoc}」为演示占位入口`, 'info')));
+  }
+
+  const PAGES = { apikey: apikeyPage, admin: adminPage, cli: cliPage };
+  const MOUNTS = { apikey: mountApikey, admin: mountAdmin, cli: mountCli };
 
   window.Content = {
     render(page, host) {
