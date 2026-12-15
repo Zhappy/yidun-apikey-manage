@@ -577,7 +577,6 @@
       ['list', '全程可审计', '调用日志与操作日志完整留存'],
       ['zap', '一键禁用', 'Key 泄露或停用即刻生效']
     ];
-    const docs = ['使用指南', '更新日志', '常见问题', '提交工单'];
 
     return `${head('易盾 CLI', '易盾CLI v1.2.0 · 当前接入 SKU：智能风控 · 支持 macOS / Linux / Windows', '')}
     <div class="content">
@@ -637,10 +636,6 @@ $ ydcli report daily --date 2026-12-13
         <div class="card-head"><div><div class="card-title">安全与权限</div><div class="card-sub">企业级安全设计</div></div></div>
         <div class="card-body">
           ${safes.map(x => `<div class="safe-i"><span class="feat-ico sm">${icon(x[0], 15)}</span><div><b>${x[1]}</b><p>${x[2]}</p></div></div>`).join('')}
-        </div>
-        <div class="card-head" style="border-top:1px solid var(--line)"><div><div class="card-title">帮助与文档</div></div></div>
-        <div class="card-body doc-links">
-          ${docs.map(d => `<button class="btn small ghost" data-cli-doc="${d}">${icon('file', 13)} ${d}</button>`).join('')}
         </div>
       </div>
     </div>`;
