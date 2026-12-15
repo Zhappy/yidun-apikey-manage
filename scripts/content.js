@@ -62,7 +62,10 @@
   const statusTag = s => `<span class="tag ${s === 'enabled' ? 'green' : 'red'}">${s === 'enabled' ? '启用' : '禁用'}</span>`;
   const sourceTag = s => `<span class="tag ${s === 'admin' ? 'violet' : 'blue'}">${s === 'admin' ? '易盾创建' : '客户创建'}</span>`;
   const identityTag = t => `<span class="tag ${t === 'admin' ? 'violet' : 'blue'}">${t === 'admin' ? '易盾运营' : '客户'}</span>`;
-  const productChips = ps => `<div class="chip-row">${ps.map(p => `<span class="chip blue">${esc(p)}</span>`).join('')}</div>`;
+  const isExpired = p => (window.MOCK.expiredProducts || []).includes(p);
+  const productChips = ps => `<div class="chip-row">${ps.map(p => isExpired(p)
+    ? `<span class="chip expired" title="产品已到期退订，该权限已失效">${esc(p)}<i>已失效</i></span>`
+    : `<span class="chip blue">${esc(p)}</span>`).join('')}</div>`;
   function rerender() {
     window.Content.render(document.body.dataset.page, document.getElementById('page-host'));
   }
@@ -119,9 +122,14 @@
     </div>`;
   }
 
-  function productPicker(id) {
-    return `<div class="chip-row" id="${id}">${Store.products.map(p =>
-      `<label class="chk chip-chk"><input type="checkbox" value="${p}">${p}</label>`).join('')}</div>`;
+  function productPicker(id, bound) {
+    return `<div class="chip-row" id="${id}">${Store.products.map(p => {
+      if (isExpired(p)) {
+        const keep = (bound || []).includes(p);
+        return `<label class="chk chip-chk expired" title="产品已到期退订，该权限已失效"><input type="checkbox" value="${p}" disabled${keep ? ' checked' : ''}>${p}<i>已失效</i></label>`;
+      }
+      return `<label class="chk chip-chk"><input type="checkbox" value="${p}">${p}</label>`;
+    }).join('')}</div>`;
   }
   function pickedProducts(host) {
     return Array.from(host.querySelectorAll('input[type=checkbox]:checked')).map(i => i.value);
@@ -187,8 +195,11 @@
       body: `<div class="field"><span>名称 <i class="req">*</i></span>
         <input id="ed-name" maxlength="30" value="${esc(k.name)}"><div class="field-err" id="ed-name-err"></div></div>
       <div class="field" style="margin-top:14px"><span>绑定产品权限 <i class="req">*</i></span>
-        <div class="chip-row" id="ed-products">${Store.products.map(p =>
-          `<label class="chk chip-chk"><input type="checkbox" value="${p}"${k.products.includes(p) ? ' checked' : ''}>${p}</label>`).join('')}</div>
+        <div class="chip-row" id="ed-products">${Store.products.map(p => {
+          const bound = k.products.includes(p);
+          if (isExpired(p)) return `<label class="chk chip-chk expired" title="产品已到期退订，该权限已失效"><input type="checkbox" value="${p}" disabled${bound ? ' checked' : ''}>${p}<i>已失效</i></label>`;
+          return `<label class="chk chip-chk"><input type="checkbox" value="${p}"${bound ? ' checked' : ''}>${p}</label>`;
+        }).join('')}</div>
         <div class="field-err" id="ed-prod-err"></div></div>
       <div class="alert info" style="margin-top:16px">${icon('warning', 16)}<div>调整产品权限后，该 Key 仅可调用所选产品的易盾 CLI 能力。</div></div>`,
       footer: `<button class="btn" data-close>取消</button><button class="btn primary" id="ed-save">保存</button>`,

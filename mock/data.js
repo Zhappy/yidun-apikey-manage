@@ -67,6 +67,7 @@
     }
   };
 
-  window.MOCK = { products: PRODUCTS, customer: SEED.customer };
+  /* 已到期/退订的产品：历史绑定置灰展示，不可再勾选 */
+  window.MOCK = { products: PRODUCTS, customer: SEED.customer, expiredProducts: ['梦幻西游'] };
   window.Store = Store;
 })();
