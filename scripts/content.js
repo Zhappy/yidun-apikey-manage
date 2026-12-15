@@ -515,7 +515,7 @@
   }
 
 
-  /* ---------- 客户控制台：CLI 工具 ---------- */
+  /* ---------- 客户控制台：易盾 CLI ---------- */
   const CLI_CMDS = {
     prompt: '帮我安装易盾CLI：https://open.dun.163.com/cli/install',
     shell: 'curl -fsSL https://open.dun.163.com/cli/install.sh | bash',
@@ -568,7 +568,7 @@
     ];
     const docs = ['使用指南', '更新日志', '常见问题', '提交工单'];
 
-    return `${head('CLI 工具', '易盾CLI v1.2.0 · 当前接入 SKU：智能风控 · 支持 macOS / Linux / Windows', '')}
+    return `${head('易盾 CLI', '易盾CLI v1.2.0 · 当前接入 SKU：智能风控 · 支持 macOS / Linux / Windows', '')}
     <div class="content">
       <div class="card" data-span="12">
         <div class="card-body cli-hero">

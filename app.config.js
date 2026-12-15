@@ -23,7 +23,7 @@
     /* 顶栏菜单：API Key 管理是顶栏入口，不挂在左侧菜单下；其余为控制台既有顶栏项（演示占位） */
     topMenus: [
       { label: 'API Key 管理', page: 'apikey', icon: 'key', href: 'index.html' },
-      { label: 'CLI 工具', page: 'cli', icon: 'terminal', href: 'views/cli.html' },
+      { label: '易盾 CLI', page: 'cli', icon: 'terminal', href: 'views/cli.html' },
       { label: 'Skill 管理' },
       { label: '消息' },
       { label: '工单' },
