@@ -605,7 +605,7 @@ $ ydcli report daily --date 2026-12-13
       </div>
 
       <div class="card" data-span="12">
-        <div class="card-head"><div><div class="card-title">能力介绍</div><div class="card-sub">首期接入智能风控 SKU，其他 SKU 能力将陆续集成到同一 CLI</div></div></div>
+        <div class="card-head"><div><div class="card-title">能力介绍</div></div></div>
         <div class="card-body feat-grid">
           ${feats.map(f => `<div class="feat-i"><span class="feat-ico">${icon(f[0], 17)}</span><b>${f[1]}</b><p>${f[2]}</p></div>`).join('')}
         </div>
